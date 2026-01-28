@@ -1,0 +1,1 @@
+import{l as t}from"./utils-igZMD9BQ.js";/* empty css              */import{P as o}from"./ProductData-I4fpX7PS.js";import{P as r}from"./ProductList-Cd6anJis.js";const e=new o("tents"),s=document.querySelector(".product-list"),c=new r("tents",e,s);c.init();t();

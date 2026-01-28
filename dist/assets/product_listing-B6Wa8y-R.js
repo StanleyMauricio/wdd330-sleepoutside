@@ -1,0 +1,1 @@
+import{l as t,a as o}from"./utils-igZMD9BQ.js";import{P as r}from"./ProductData-I4fpX7PS.js";import{P as a}from"./ProductList-Cd6anJis.js";t();const e=o("category"),c=new r,s=document.querySelector(".product-list"),m=new a(e,c,s);m.init();
