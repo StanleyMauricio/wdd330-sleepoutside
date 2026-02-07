@@ -1,5 +1,7 @@
-import { getLocalStorage } from "./utils.mjs";
-import { loadHeaderFooter } from "./utils.mjs";
+import { getLocalStorage, loadHeaderFooter } from "./utils.mjs";
+
+loadHeaderFooter();
+
 function renderCartContents() {
   const cartItems = getLocalStorage("so-cart");
   const htmlItems = cartItems.map((item) => cartItemTemplate(item));
@@ -12,7 +14,7 @@ function cartItemTemplate(item) {
     <img
       src="${item.Image}"
       alt="${item.Name}"
-    />
+   >
   </a>
   <a href="#">
     <h2 class="card__name">${item.Name}</h2>
@@ -26,4 +28,3 @@ function cartItemTemplate(item) {
 }
 
 renderCartContents();
-loadHeaderFooter();

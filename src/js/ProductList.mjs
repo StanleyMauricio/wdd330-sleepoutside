@@ -19,10 +19,23 @@ export default class ProductList {
   }
 
   async init() {
+    // 1. Obtener los datos
     const list = await this.dataSource.getData(this.category);
-    this.renderList(list);
-    document.querySelector(".title").textContent = this.category;
-  }
+    
+    // 2. VALIDACIÓN: Solo renderizar si la lista existe y tiene elementos
+    if (list && Array.isArray(list)) {
+        this.renderList(list);
+    } else {
+        console.error("No se encontraron productos para la categoría:", this.category);
+        this.listElement.innerHTML = "<li>No products found</li>";
+    }
+
+    // 3. Actualizar título (con el ID correcto de tu HTML)
+    const titleElement = document.querySelector("#listing_title");
+    if (titleElement) {
+        titleElement.textContent = this.category;
+    }
+}
 
   renderList(list) {
     // const htmlStrings = list.map(productCardTemplate);
