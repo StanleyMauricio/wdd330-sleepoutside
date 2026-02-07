@@ -1,10 +1,13 @@
-import { getLocalStorage } from "./utils.mjs";
+import {
+  setLocalStorage,
+  getLocalStorage,
+  alertMessage,
+  removeAllAlerts,
+} from "./utils.mjs";
 import ExternalServices from "./ExternalServices.mjs";
 
 const services = new ExternalServices();
-
-
-function formDataToJSON(formElement) {    
+function formDataToJSON(formElement) {
   const formData = new FormData(formElement),
     convertedJSON = {};
 
@@ -15,9 +18,9 @@ function formDataToJSON(formElement) {
   return convertedJSON;
 }
 
-
 function packageItems(items) {
   const simplifiedItems = items.map((item) => {
+    console.log(item);
     return {
       id: item.Id,
       price: item.FinalPrice,
@@ -38,66 +41,70 @@ export default class CheckoutProcess {
     this.tax = 0;
     this.orderTotal = 0;
   }
-
   init() {
-    this.list = getLocalStorage(this.key) || [];
+    this.list = getLocalStorage(this.key)|| [];
     this.calculateItemSummary();
+    this.calculateOrdertotal();
   }
-
   calculateItemSummary() {
-    const subtotalElement = document.querySelector(`${this.outputSelector} #subtotal`);
-    
-    this.itemTotal = this.list.reduce((sum, item) => sum + item.FinalPrice, 0);
-    subtotalElement.innerText = `$${this.itemTotal.toFixed(2)}`;
+  
+  const summaryElement = document.querySelector("#cartTotal");
+  const itemNumElement = document.querySelector("#num-items");
+
+
+  if (itemNumElement && summaryElement) {
+    itemNumElement.innerText = this.list.length;
+    const amounts = this.list.map((item) => item.FinalPrice);
+    this.itemTotal = amounts.reduce((sum, item) => sum + item, 0);
+    summaryElement.innerText = "$" + this.itemTotal.toFixed(2);
+  } else {
+    console.error("No se encontraron los elementos #cartTotal o #num-items en el HTML");
   }
-
-  calculateOrderTotal() {
-    // 1. Tax: 6% 
-    this.tax = this.itemTotal * 0.06;
-
-    // 2. Shipping
-    if (this.list.length > 0) {
-      this.shipping = 10 + (this.list.length - 1) * 2;
-    }
-
-    // 3. Total 
+}
+  calculateOrdertotal() {
+    this.shipping = 10 + (this.list.length - 1) * 2;
+    this.tax = (this.itemTotal * 0.06).toFixed(2);
     this.orderTotal = (
-      parseFloat(this.itemTotal) + 
-      parseFloat(this.tax) + 
-      parseFloat(this.shipping)
+      parseFloat(this.itemTotal) +
+      parseFloat(this.shipping) +
+      parseFloat(this.tax)
     ).toFixed(2);
-
     this.displayOrderTotals();
   }
-
   displayOrderTotals() {
-    const taxElement = document.querySelector(`${this.outputSelector} #tax`);
-    const shippingElement = document.querySelector(`${this.outputSelector} #shipping`);
-    const totalElement = document.querySelector(`${this.outputSelector} #orderTotal`);
+  const shipping = document.querySelector("#shipping");
+  const tax = document.querySelector("#tax");
+  const orderTotal = document.querySelector("#orderTotal");
 
-    taxElement.innerText = `$${this.tax.toFixed(2)}`;
-    shippingElement.innerText = `$${this.shipping.toFixed(2)}`;
-    totalElement.innerText = `$${this.orderTotal}`;
+  if (shipping && tax && orderTotal) {
+    shipping.innerText = "$" + this.shipping;
+    tax.innerText = "$" + this.tax;
+    orderTotal.innerText = "$" + this.orderTotal;
   }
-
+}
   async checkout() {
-    const formElement = document.forms["checkout-form"];
-    const json = formDataToJSON(formElement);
+    const formElement = document.forms["checkout"];
 
-    
+    const json = formDataToJSON(formElement);
+    // add totals, and item details
     json.orderDate = new Date();
     json.orderTotal = this.orderTotal;
     json.tax = this.tax;
     json.shipping = this.shipping;
     json.items = packageItems(this.list);
-
-    console.log("Enviando orden:", json);
-    
+    console.log(json);
     try {
       const res = await services.checkout(json);
-      console.log("Respuesta del servidor:", res);
-  
+      console.log(res);
+      setLocalStorage("so-cart", []);
+      location.assign("/checkout/success.html");
     } catch (err) {
+      // get rid of any preexisting alerts.
+      removeAllAlerts();
+      for (let message in err.message) {
+        alertMessage(err.message[message]);
+      }
+
       console.log(err);
     }
   }

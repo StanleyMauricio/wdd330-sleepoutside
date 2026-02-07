@@ -36,13 +36,27 @@
       <label>Security Code: <input type="text" name="code" required value="123"></label>
     </fieldset>
 
-    <fieldset id="order-summary">
-      <legend>Order Summary</legend>
-      <p>Subtotal: <span id="subtotal">$-.--</span></p>
-      <p>Tax: <span id="tax">$-.--</span></p>
-      <p>Shipping Estimate: <span id="shipping">$-.--</span></p>
-      <p><strong>Order Total: <span id="orderTotal">$-.--</span></strong></p>
-    </fieldset>
+    <fieldset class="checkout-summary">
+  <legend>Order Summary</legend>
+  <ul>
+    <li>
+      <label>Item Subtotal (<span id="num-items">0</span>)</label>
+      <span id="cartTotal"></span>
+    </li>
+    <li>
+      <label>Shipping Estimate</label>
+      <span id="shipping"></span>
+    </li>
+    <li>
+      <label>Tax</label>
+      <span id="tax"></span>
+    </li>
+    <li>
+      <label><b>Order Total</b></label>
+      <span id="orderTotal"></span>
+    </li>
+  </ul>
+</fieldset>
       <button type="submit" id="checkoutSubmit">Checkout</button>
   </form>
   
