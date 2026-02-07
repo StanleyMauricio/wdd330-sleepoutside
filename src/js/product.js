@@ -1,5 +1,5 @@
 import { getParam ,loadHeaderFooter } from './utils.mjs';
-import ProductData from './ProductData.mjs';
+import ExternalServices from './ExternalServices.mjs';
 import ProductDetails from './ProductDetails.mjs';
 loadHeaderFooter();
 
@@ -7,7 +7,7 @@ loadHeaderFooter();
 const productId = getParam('product');
 
 
-const dataSource = new ProductData();
+const dataSource = new ExternalServices();
 
 
 const product = new ProductDetails(productId, dataSource);
