@@ -36,3 +36,13 @@ async getData(category) {
     return await fetch(baseURL + "checkout/", options).then(convertToJson);
   }
 }
+async function convertToJson(res) {
+ 
+  const jsonResponse = await res.json();
+  
+  if (res.ok) {
+    return jsonResponse;
+  } else {
+    throw { name: 'servicesError', message: jsonResponse };
+  }
+}

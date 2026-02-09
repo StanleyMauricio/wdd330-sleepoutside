@@ -22,7 +22,7 @@ export default class ProductList {
     // 1. Obtener los datos
     const list = await this.dataSource.getData(this.category);
     
-    // 2. VALIDACIÓN: Solo renderizar si la lista existe y tiene elementos
+    // 2. VALIDACIÓN
     if (list && Array.isArray(list)) {
         this.renderList(list);
     } else {
@@ -30,7 +30,7 @@ export default class ProductList {
         this.listElement.innerHTML = "<li>No products found</li>";
     }
 
-    // 3. Actualizar título (con el ID correcto de tu HTML)
+    // 3. Actualizar 
     const titleElement = document.querySelector("#listing_title");
     if (titleElement) {
         titleElement.textContent = this.category;
